@@ -9,6 +9,16 @@
 
 ---
 
+## Screenshots
+
+| Dashboard Overview | Customer Segmentation |
+|:------------------:|:---------------------:|
+| ![Dashboard](docs/screenshots/01-dashboard-overview.png) | ![Segmentation](docs/screenshots/02-segmentation.png) |
+
+| Funnel Analysis | Strategic Recommendations |
+|:---------------:|:-------------------------:|
+| ![Funnel](docs/screenshots/03-funnel-analysis.png) | ![Recommendations](docs/screenshots/04-recommendations.png) |
+
 ## What This Project Demonstrates
 
 This project showcases modern AI engineering with a 7-agent pipeline:

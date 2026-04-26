@@ -357,7 +357,16 @@ class AnalysisAgent:
         feature_importance = dict(sorted(feature_importance.items(), key=lambda x: x[1], reverse=True))
 
         # Identify risk segments
-        self.df['churn_risk'] = model.predict_proba(X)[:, 1]
+        # Handle case where model only predicts one class
+        proba = model.predict_proba(X)
+        if proba.shape[1] == 1:
+            # Only one class predicted - assign 0 or 1 based on which class
+            if model.classes_[0] == 1:
+                self.df['churn_risk'] = proba[:, 0]
+            else:
+                self.df['churn_risk'] = 1 - proba[:, 0]
+        else:
+            self.df['churn_risk'] = proba[:, 1]
         high_risk = self.df[self.df['churn_risk'] > 0.7]
 
         risk_segments = []

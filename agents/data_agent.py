@@ -328,12 +328,12 @@ class DataAgent:
         numeric_cols = df_clean.select_dtypes(include=[np.number]).columns
         for col in numeric_cols:
             if df_clean[col].isnull().any():
-                df_clean[col].fillna(df_clean[col].median(), inplace=True)
+                df_clean[col] = df_clean[col].fillna(df_clean[col].median())
 
         categorical_cols = df_clean.select_dtypes(include=['object']).columns
         for col in categorical_cols:
             if df_clean[col].isnull().any():
-                df_clean[col].fillna(df_clean[col].mode()[0], inplace=True)
+                df_clean[col] = df_clean[col].fillna(df_clean[col].mode()[0])
 
         # Validate data types
         if 'order_value' in df_clean.columns:
@@ -372,9 +372,9 @@ class DataAgent:
         if is_kaggle:
             # Parse event_time if string
             if self.df['event_time'].dtype == 'object':
-                self.df['event_time'] = pd.to_datetime(self.df['event_time'].str.replace(' UTC', ''))
+                self.df['event_time'] = pd.to_datetime(self.df['event_time'].str.replace(' UTC', '', regex=False))
 
-            reference_date = self.df['event_time'].max()
+            reference_date = pd.to_datetime(self.df['event_time'].max())
 
             # Aggregate by user
             user_agg = self.df.groupby('user_id').agg({
@@ -405,6 +405,7 @@ class DataAgent:
             })
 
             # Calculate recency
+            user_agg['last_activity'] = pd.to_datetime(user_agg['last_activity'])
             user_agg['days_since_activity'] = (reference_date - user_agg['last_activity']).dt.days
 
             # Count events by type
